@@ -69,8 +69,9 @@ theorem centered_energy (D : ℕ) (t : Finset (ι → ℕ)) (c : (ι → ℕ) �
     rw [series_mean]
     by_cases h0 : 0 ∈ t
     · rw [if_pos h0]
-      nth_rw 1 [← Finset.insert_erase h0]
-      simp [series,Finset.sum_insert,mode_zero]
+      unfold series
+      rw [← Finset.add_sum_erase t _ h0]
+      simp [mode_zero]
     · rw [if_neg h0,Finset.erase_eq_of_notMem h0,sub_zero]
   simp_rw [he, series_energy]
   have hm (a : ι → ℕ) : a ∈ t.erase 0 ↔ a ∈ t ∧ degree a ≠ 0 := by

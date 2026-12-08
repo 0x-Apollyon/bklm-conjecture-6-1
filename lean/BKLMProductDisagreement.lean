@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import BKLMWeakDisagreement
 public import Mathlib.Tactic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
