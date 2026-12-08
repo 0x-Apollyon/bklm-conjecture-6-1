@@ -17,11 +17,12 @@ name = "Challenge"
 [[lean_lib]]
 name = "Solution"
 
-# The proof library: 313 modules in lean/.
+# The proof library: 313 modules plus BKLMCompat in lean/.
 [[lean_lib]]
 name = "BKLMProof"
 srcDir = "lean"
 roots = [
+  "BKLMCompat",
   "BKLMActualBlockLimits",
   "BKLMActualCountableOrbit",
   "BKLMActualCountablePrimitives",

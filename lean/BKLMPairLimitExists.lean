@@ -28,7 +28,7 @@ theorem observation_secondMoment
         ∂BKLMHermiteTensor.law ι) := by
   let h : (ι → ℝ) → ℂ := fun x => MvPolynomial.eval (fun k => (x k : ℂ)) (P a)
   have hh : Measurable h := (MvPolynomial.continuous_eval (P a)).measurable.comp
-    (measurable_pi_lambda _ fun k => Complex.continuous_ofReal.measurable.comp (measurable_pi_apply k))
+    (Measurable.of_eval fun k => Complex.continuous_ofReal.measurable.comp (measurable_pi_apply k))
   have hm : Measurable (fun p : Z => ‖p.2 a‖ₑ^2) :=
     ((measurable_pi_apply a).comp measurable_snd).enorm.pow_const _
   have hobs := ((continuous_twoPhaseAt J r).prodMk (continuous_observe Q P)).measurable

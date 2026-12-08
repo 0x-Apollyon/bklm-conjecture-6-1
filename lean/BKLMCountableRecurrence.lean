@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMHeadConditioning
 public import BKLMCountableProduct
 
@@ -32,7 +33,7 @@ theorem countable_product_of_finite_heads
   let μall := Measure.infinitePi μ
   let νall := Measure.infinitePi ν
   have hrole (j : Fin 3) : MeasurePreserving (roles r j) μall νall := by
-    refine ⟨measurable_pi_lambda _ fun i => (hr i j).measurable.comp (measurable_pi_apply i), ?_⟩
+    refine ⟨Measurable.of_eval fun i => (hr i j).measurable.comp (measurable_pi_apply i), ?_⟩
     change (Measure.infinitePi μ).map (fun z i => r i j (z i)) = _
     rw [Measure.infinitePi_map_pi μ (fun i => (hr i j).measurable)]
     congr 1
@@ -44,7 +45,7 @@ theorem countable_product_of_finite_heads
     let q : (∀ i : {i // i < n}, Z i) → ∀ i : {i // i < n}, D i :=
       fun x i => r i j (x i)
     have hq : Measurable q :=
-      measurable_pi_lambda _ fun i => (hr i j).measurable.comp (measurable_pi_apply i)
+      Measurable.of_eval fun i => (hr i j).measurable.comp (measurable_pi_apply i)
     intro B hB
     obtain ⟨C, hC, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hB
     exact MeasurableSpace.measurableSet_comap.mpr ⟨q ⁻¹' C, hq hC, rfl⟩
@@ -60,7 +61,7 @@ theorem countable_product_of_finite_heads
     have hB' : MeasurableSet B' := by
       rw [show B' = ⋂ j : Fin 3, (fun z (i : {i // i < n}) => r i.val j (z i)) ⁻¹' C by ext z; simp [B']]
       refine MeasurableSet.iInter fun j => hC.preimage ?_
-      exact measurable_pi_lambda _ fun i : {i // i < n} =>
+      exact Measurable.of_eval fun i : {i // i < n} =>
         (hr i.val j).measurable.comp (measurable_pi_apply i)
     change 0 < μall (takeHead n ⁻¹' B')
     rw [← Measure.map_apply (measurable_prefix n) hB', hmmap]
@@ -82,9 +83,9 @@ theorem countable_product_of_finite_heads
     have hp'm := measurable_prefix (D := D) n
     have htm := measurable_suffix (D := D) n
     have hsm : Measurable s :=
-      measurable_pi_lambda _ fun i => (hr i j).measurable.comp (measurable_pi_apply i)
+      Measurable.of_eval fun i => (hr i j).measurable.comp (measurable_pi_apply i)
     have hqm : Measurable q :=
-      measurable_pi_lambda _ fun i => (hr i j).measurable.comp (measurable_pi_apply i)
+      Measurable.of_eval fun i => (hr i j).measurable.comp (measurable_pi_apply i)
     have hum : Measurable (t ∘ roles r j) := htm.comp (hrole j).measurable
     have htailMap : μall.map (t ∘ roles r j) = νall.map t := by
       rw [← Measure.map_map htm (hrole j).measurable, (hrole j).map_eq]

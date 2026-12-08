@@ -51,7 +51,7 @@ def canonicalJoint (V : B →+ B) (z : (n : ℕ) → Z H n) : (K × K × K) × (
 theorem canonicalJoint_measurable (V : B →+ B) : Measurable (canonicalJoint U T a V) := by
   let r := BKLMHeadMartingale.roles (read (shiftEnd V) degreeAt)
   have hr (j : Fin 3) : Measurable (r j) := by
-    refine measurable_pi_lambda _ fun n => ?_
+    refine Measurable.of_eval fun n => ?_
     cases n with
     | zero =>
       apply Measurable.comp _ (measurable_pi_apply 0)
@@ -67,7 +67,7 @@ theorem canonicalJoint_measurable (V : B →+ B) : Measurable (canonicalJoint U 
       fun_prop
   refine (((measurable_pi_apply 0).comp (hr 0)).prodMk
     (((measurable_pi_apply 0).comp (hr 1)).prodMk ((measurable_pi_apply 0).comp (hr 2)))).prodMk ?_
-  exact measurable_pi_lambda _ fun j => (measurable_wickRead U T a j.grade j.block j.slot).complex_ofReal.comp (hr j.role)
+  exact Measurable.of_eval fun j => (measurable_wickRead U T a j.grade j.block j.slot).complex_ofReal.comp (hr j.role)
 
 omit [Countable B] in
 theorem canonicalJoint_eq (V : B →+ B) (p : (K × K) × (BKLMCanonicalObservationLaw.S → ℝ)) :
@@ -122,12 +122,12 @@ def extractRow (r : Fin 3) (q : (K × K × K) × (Index → ℂ)) :
 
 omit [Countable B] in
 theorem sameRow_measurable : Measurable (sameRow (B := B) U T a) :=
-  (measurable_pi_apply 0).prodMk (measurable_pi_lambda _ fun i =>
+  (measurable_pi_apply 0).prodMk (Measurable.of_eval fun i =>
     (measurable_wickRead U T a i.1.1 i.1.2 i.2).complex_ofReal)
 
 omit [Countable B] in
 theorem extractRow_measurable (r : Fin 3) : Measurable (extractRow (B := B) r) := by
-  refine Measurable.prodMk ?_ (measurable_pi_lambda _ fun _ =>
+  refine Measurable.prodMk ?_ (Measurable.of_eval fun _ =>
     (measurable_pi_apply _).comp measurable_snd)
   fin_cases r
   · exact measurable_fst.fst

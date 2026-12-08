@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMCanonicalBlockBridge
 public import BKLMGradeOneActualCoefficient
 public import BKLMHigherActualCoefficient

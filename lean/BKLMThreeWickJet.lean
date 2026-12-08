@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import BKLMGaussianQuadraticJet
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 

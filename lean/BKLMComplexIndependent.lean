@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import BKLMComplexBoxMoments
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 

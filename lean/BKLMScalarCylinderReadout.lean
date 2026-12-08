@@ -141,7 +141,7 @@ theorem scalar_approximation (U : Ultrafilter ℕ) (T : ∀ i, V i ≃ₗᵢ[ℝ
   filter_upwards [he,hphase'] with i hI hP
   let mid : V i → ℝ := fun x => test (phaseOn (r i) x,fun j => value F lo (c j) i x)
   have hmid : Measurable mid := htest.measurable.comp ((continuous_phaseOn (r i)).measurable.prodMk
-    (measurable_pi_lambda _ fun j => (hApprox (c j)).1 i))
+    (Measurable.of_eval fun j => (hApprox (c j)).1 i))
   have herr (x : V i) : |a (readFeatures ω F i x)-mid x| < ε/3 := by
     have hxy (n : ℕ) (hn : n < N) :
         pack (readFeatures ω F i x) n =
@@ -154,7 +154,7 @@ theorem scalar_approximation (U : Ultrafilter ℕ) (T : ∀ i, V i ≃ₗᵢ[ℝ
     exact hN (pack (readFeatures ω F i x))
       (pack (fromFinite N hi (phaseOn (r i) x) (fun j => value F lo (c j) i x))) hxy
   have bM : Measurable (fun x => b (actualRaw U T p r i x)) := hb.measurable.comp
-    ((continuous_phaseOn (r i)).measurable.prodMk (measurable_pi_lambda _ fun s =>
+    ((continuous_phaseOn (r i)).measurable.prodMk (Measurable.of_eval fun s =>
       (BKLMCanonicalBlockArray.sequence U T (BKLMCanonicalLabeledPrimitives.graded U p)
         ⟨s.1.1,s.1.2,s.2,0⟩ i).measurable_eval.complex_ofReal))
   have aM : Measurable (fun x => a (readFeatures ω F i x)) := ha.measurable.comp

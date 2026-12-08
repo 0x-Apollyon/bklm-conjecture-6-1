@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMCanonicalSeedBlocks
 public import BKLMCanonicalBlockArray
 

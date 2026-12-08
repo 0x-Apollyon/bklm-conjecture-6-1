@@ -141,8 +141,8 @@ theorem expectation_control {F : K × (J → ℝ) → ℝ} (hF : Continuous F)
   filter_upwards [eventually_all.2 hR',eventually_all.2 he] with i hI hE
   let y (j : J) := read p (e j) i
   have hy (j : J) : Measurable (y j) := (e j).measurable_read hp i
-  have leftm : Measurable (fun z => F (k i z,fun j => x j i z)) := hF.measurable.comp ((hk i).prodMk (measurable_pi_lambda _ fun j => hx j i))
-  have rightm : Measurable (fun z => F (k i z,fun j => y j z)) := hF.measurable.comp ((hk i).prodMk (measurable_pi_lambda _ hy))
+  have leftm : Measurable (fun z => F (k i z,fun j => x j i z)) := hF.measurable.comp ((hk i).prodMk (Measurable.of_eval fun j => hx j i))
+  have rightm : Measurable (fun z => F (k i z,fun j => y j z)) := hF.measurable.comp ((hk i).prodMk (Measurable.of_eval hy))
   have intL : Integrable (fun z => |F (k i z,fun j => x j i z)-F (k i z,fun j => y j z)|) (μ i) := by
     apply Integrable.of_bound (leftm.sub rightm).abs.aestronglyMeasurable 1
     filter_upwards with z

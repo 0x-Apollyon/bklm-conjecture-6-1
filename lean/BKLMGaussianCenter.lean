@@ -1,5 +1,7 @@
 module
 
+public import BKLMCompat
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import BKLMCenteredBox
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 

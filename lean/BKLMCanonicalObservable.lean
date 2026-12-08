@@ -31,7 +31,7 @@ theorem observable_recurrence (d : ℕ → ℕ) (g : ((n : ℕ) → D H n) → �
   let A := Function.support g
   have hA : MeasurableSet A := hg (measurableSet_singleton (0 : ℝ)).compl
   have hhit := countable_head_recurrence ν S hS d A hA hG
-  have ht (r : Fin 3) : Measurable (T r) := measurable_pi_lambda _ fun n =>
+  have ht (r : Fin 3) : Measurable (T r) := Measurable.of_eval fun n =>
     (read_preserving ν S hS d n r).measurable.comp (measurable_pi_apply n)
   let f := fun z => ∏ r : Fin 3, g (T r z)
   have hf : Measurable f := Finset.measurable_prod _ (fun r _ => hg.comp (ht r))

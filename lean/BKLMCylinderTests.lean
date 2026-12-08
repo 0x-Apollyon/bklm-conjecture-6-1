@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMPhasePair
 public import Mathlib.Data.Fin.Tuple.Basic
 

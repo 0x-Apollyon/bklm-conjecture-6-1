@@ -78,7 +78,7 @@ theorem clips_toLatent (U : Ultrafilter ℕ) (hU : (U : Filter ℕ) ≤ atTop)
   have hA (n i : ℕ) : Measurable (A n i) := (hc n).measurable.comp (measurable_readFeatures ω F i)
   have hA' (n i : ℕ) (x : V i) : A n i x ∈ Set.Icc 0 1 := hc' n _
   have hB (n i : ℕ) : Measurable (B n i) := (hb n).measurable.comp
-    ((continuous_phaseOn (r i)).measurable.prodMk (measurable_pi_lambda _ fun s =>
+    ((continuous_phaseOn (r i)).measurable.prodMk (Measurable.of_eval fun s =>
       (BKLMCanonicalBlockArray.sequence U J a ⟨s.1.1,s.1.2,s.2,0⟩ i).measurable_eval.complex_ofReal))
   have hB' (n i : ℕ) (x : V i) : B n i x ∈ Set.Icc 0 1 := hb' n _
   let alp : ℕ → Lp ℝ 2 μ := fun n => (boundedLp μ (c n) (hc n).measurable (hc' n)).toLp (c n)

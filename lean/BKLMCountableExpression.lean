@@ -70,7 +70,7 @@ theorem Approx.rename {U : Filter ι} {μ : ∀ i, Measure (Ω i)} {p q : ℕ �
 
 theorem Expr.measurable_read {p : ℕ → Obs Ω}
     (hp : ∀ n i, Measurable (p n i)) (e : Expr) (i : ι) :
-    Measurable (read p e i) := (e.continuous_eval.measurable.comp (measurable_pi_lambda _ (fun n => hp n i)))
+    Measurable (read p e i) := (e.continuous_eval.measurable.comp (Measurable.of_eval (fun n => hp n i)))
 
 theorem Approx.coordinate {U : Filter ι} {μ : ∀ i, Measure (Ω i)} {p : ℕ → Obs Ω}
     (j : ℕ) : Approx U μ p (p j) := by

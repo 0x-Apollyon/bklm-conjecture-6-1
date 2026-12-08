@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import BKLMGaussianDirectional
 public import Mathlib.MeasureTheory.Function.L2Space
 

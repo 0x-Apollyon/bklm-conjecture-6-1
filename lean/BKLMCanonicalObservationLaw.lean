@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMCanonicalCountableGaussian
 public import BKLMCanonicalBlockPolynomial
 public import BKLMPairPolynomialLimit

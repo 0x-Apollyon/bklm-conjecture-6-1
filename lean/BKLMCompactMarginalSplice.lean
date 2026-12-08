@@ -84,8 +84,8 @@ theorem continuous_compactify : Continuous compactify :=
       (continuous_snd.comp (continuous_apply r))
 
 theorem measurable_uncompactify : Measurable uncompactify :=
-  measurable_pi_lambda _ fun r =>
-    (measurable_pi_lambda _ fun j => measurable_ereal_toReal.comp
+  Measurable.of_eval fun r =>
+    (Measurable.of_eval fun j => measurable_ereal_toReal.comp
       ((measurable_pi_apply j).comp (measurable_fst.comp (measurable_pi_apply r)))).prodMk
       (measurable_snd.comp (measurable_pi_apply r))
 

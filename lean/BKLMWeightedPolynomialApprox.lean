@@ -53,8 +53,12 @@ theorem plain_sq_error_approx (f : (ι → ℝ) → ℂ) (hf : MemLp f 2 (law ι
       (∫⁻ x, ‖f x - series t a x‖ₑ ^ (2:ℕ) ∂law ι) < ENNReal.ofReal (ε^2) := by
   obtain ⟨t,a,ha⟩ := finite_series_approx f hf ε hε
   refine ⟨t,a,?_⟩
+  have hs : Continuous (series t a) := by
+    unfold series
+    exact continuous_finset_sum _ fun i _ =>
+      continuous_const.mul (Complex.continuous_ofReal.comp (continuous_mode i))
   have he := eLpNorm_nnreal_pow_eq_lintegral (μ := law ι) (f := f - series t a)
-    (p := 2) (by norm_num)
+    (p := 2) (by norm_num) (hf.aestronglyMeasurable.sub hs.aestronglyMeasurable)
   have he' : (eLpNorm (f - series t a) 2 (law ι))^2 =
       ∫⁻ x, ‖f x - series t a x‖ₑ ^ (2:ℕ) ∂law ι := by
     simpa [ENNReal.rpow_two] using he

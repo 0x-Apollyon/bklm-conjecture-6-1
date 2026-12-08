@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Linear
 public import BKLMHermiteOrthogonal
 public import BKLMHermiteLadder
 public import Mathlib.Analysis.Complex.RealDeriv

@@ -27,7 +27,7 @@ omit [∀ i, DecidableEq (δ i)] in
 theorem observe_measurable (p : K → ℕ) (c : ∀ i j, A i j → ℝ) (u : ∀ i j, A i j → V i)
     (i : L) : Measurable (observe δ A p c u i) := by
   apply (PiLp.continuous_toLp _ _).measurable.comp
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro j
   unfold wick
   apply Finset.measurable_sum

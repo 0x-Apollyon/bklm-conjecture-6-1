@@ -153,7 +153,7 @@ theorem fin_hit (d : ℕ → ℕ) (m : ℕ) (B : Set ((i : Fin (m+1)) → D H i.
     rw [show E = ⋂ r : Fin 3, flatJointRead S (fun i : Fin m => d i.val) r ⁻¹' B' by ext x; simp [E]]
     refine MeasurableSet.iInter fun r => hB'.preimage ?_
     unfold flatJointRead
-    refine (measurable_pi_lambda _ fun i => ?_).prodMk ?_
+    refine (Measurable.of_eval fun i => ?_).prodMk ?_
     · unfold unmaskedRole
       fun_prop
     · fin_cases r
@@ -225,7 +225,7 @@ theorem finite_head_hit (d : ℕ → ℕ) (n : ℕ)
   have hE : MeasurableSet E := by
     rw [show E = ⋂ r : Fin 3, (fun (x : (i : {i : ℕ // i < n}) → Z H i.val) (i : {i : ℕ // i < n}) => read S d i.val r (x i)) ⁻¹' B by
       ext x; simp [E]]
-    exact MeasurableSet.iInter fun r => hB.preimage (measurable_pi_lambda _ fun i =>
+    exact MeasurableSet.iInter fun r => hB.preimage (Measurable.of_eval fun i =>
       (read_preserving ν S hS d i.val r).measurable.comp (measurable_pi_apply i))
   change 0 < (Measure.pi fun i : {i : ℕ // i < n} => μ ν i.val) E
   rw [← hg.map_eq, Measure.map_apply hg.measurable hE]

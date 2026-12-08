@@ -37,10 +37,10 @@ theorem measurable_readFeatures (F : Feature ι) (i : I) : Measurable (readFeatu
   have hp (n : ℕ) : Measurable (polynomialValue (F.polynomial n i)) :=
     (BKLMWeightedMidpointApprox.measurable_eval _).comp
       (MeasurableEquiv.toLp 2 (ι i → ℝ)).symm.measurable
-  exact (measurable_pi_lambda _ fun n =>
+  exact (Measurable.of_eval fun n =>
     ((continuous_coe_real_ereal.comp Complex.continuous_re).measurable.comp (hp n)).prodMk
       ((continuous_coe_real_ereal.comp Complex.continuous_im).measurable.comp (hp n))).prodMk
-      (measurable_pi_lambda _ fun n => (continuous_phasePoint _).measurable)
+      (Measurable.of_eval fun n => (continuous_phasePoint _).measurable)
 
 def admissible : Set (Samples ι) :=
   {a | ∃ (F : Feature ι) (r : CompactFeatures → ℝ), Continuous r ∧

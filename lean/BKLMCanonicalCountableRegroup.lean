@@ -47,7 +47,7 @@ def consSeed (p : (H × H) × (ℕ → Seed → ℝ)) : (n : ℕ) → Z H n
   | n+1 => p.2 n
 
 theorem measurable_consSeed : Measurable (consSeed (H := H)) := by
-  refine measurable_pi_lambda _ fun n => ?_
+  refine Measurable.of_eval fun n => ?_
   cases n with
   | zero => exact measurable_fst
   | succ n => exact (measurable_pi_apply n).comp measurable_snd

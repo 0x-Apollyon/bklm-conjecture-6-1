@@ -47,7 +47,7 @@ theorem continuous_restrictJoint (a : A → A') (c : C → C') :
 
 def marginal (η : ProbabilityMeasure (Joint A C)) (j : Fin 3) :
     ProbabilityMeasure (Row A C) :=
-  η.map (continuous_apply j).measurable.aemeasurable
+  η.map (fun x : Joint A C => x j)
 
 omit [Countable A] [Countable C] in
 /-- Actual countable compactified features and the bounded density
@@ -60,8 +60,8 @@ theorem exists_joint_limit (U : Ultrafilter I) (η : I → ProbabilityMeasure (J
       Tendsto η (U : Filter I) (𝓝 ξ) ∧
       (∀ j k, marginal ξ j = marginal ξ k) ∧
       (∀ (a : A → A') (c : C → C'),
-        Tendsto (fun i => (η i).map (continuous_restrictJoint a c).measurable.aemeasurable)
-          (U : Filter I) (𝓝 (ξ.map (continuous_restrictJoint a c).measurable.aemeasurable))) := by
+        Tendsto (fun i => (η i).map (restrictJoint a c))
+          (U : Filter I) (𝓝 (ξ.map (restrictJoint a c)))) := by
   obtain ⟨ξ,_,hξ⟩ := isCompact_univ.ultrafilter_le_nhds (U.map η)
     (by simp)
   have hx : Tendsto η (U : Filter I) (𝓝 ξ) := hξ

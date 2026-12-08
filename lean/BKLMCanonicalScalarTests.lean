@@ -94,7 +94,7 @@ theorem row_limit (r : ∀ i, B →+ V i) (ζ : ProbabilityMeasure (LatentJoint 
   have mp : MeasurePreserving q (stdGaussian (W i)) (stdGaussian (V i)) :=
     ⟨q.measurable,role_map_law _⟩
   have hm : Measurable (fun x => F (actualRaw U T a r i x)) := _hF.measurable.comp
-    ((continuous_phaseOn (r i)).measurable.prodMk (measurable_pi_lambda _ fun s =>
+    ((continuous_phaseOn (r i)).measurable.prodMk (Measurable.of_eval fun s =>
       (sequence U T A ⟨s.1.1,s.1.2,s.2,0⟩ i).measurable_eval.complex_ofReal))
   rw [← mp.map_eq,integral_map mp.measurable.aemeasurable hm.aestronglyMeasurable]
   apply integral_congr_ae

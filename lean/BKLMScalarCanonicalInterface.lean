@@ -54,7 +54,7 @@ theorem preserve_extract (V : B →+ B) (m : Measure K)
   let h (i : ℕ) := read_preserving m' (shiftEnd V) (continuous_shiftEnd V) degreeAt i j
   have hp : MeasurePreserving (BKLMHeadMartingale.roles R j)
       (Measure.infinitePi (@μ H _ m')) (Measure.infinitePi (@nu H _ m)) := by
-    refine ⟨measurable_pi_lambda _ fun i => (h i).measurable.comp (measurable_pi_apply i),?_⟩
+    refine ⟨Measurable.of_eval fun i => (h i).measurable.comp (measurable_pi_apply i),?_⟩
     change (Measure.infinitePi (@μ H _ m')).map (fun z i => R i j (z i)) = _
     rw [Measure.infinitePi_map_pi _ (fun i => (h i).measurable)]
     congr 1

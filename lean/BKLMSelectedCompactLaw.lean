@@ -52,7 +52,7 @@ theorem measurable_row (F : Feature ι) (f : Samples ι) (hf : ∀ i, Measurable
   rw [← (@BorelSpace.measurable_eq FullRow _ Prod.instMeasurableSpace Prod.borelSpace)]
   apply ((hf i).subtype_mk (h := hf' i)).prodMk
   apply Measurable.prodMk _ (measurable_snd.comp m)
-  apply measurable_pi_lambda _
+  apply Measurable.of_eval
   intro j
   have v := (measurable_pi_apply j.1).comp (measurable_fst.comp m)
   cases h : j.2
@@ -74,7 +74,7 @@ theorem measurable_joint (F : Feature ι) (f : Samples ι) (hf : ∀ i, Measurab
     Measurable (joint F f hf' J i) := by
   change @Measurable _ FullJoint _ (borel _) _
   rw [← (@BorelSpace.measurable_eq FullJoint _ MeasurableSpace.pi Pi.borelSpace)]
-  apply measurable_pi_lambda _
+  apply Measurable.of_eval
   intro j
   exact (measurable_row F f hf hf' i).comp (roleMap (role (J i) j)).measurable
 

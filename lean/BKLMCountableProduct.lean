@@ -31,7 +31,7 @@ omit [∀ i, MeasurableSpace (D i)] in
 theorem measurable_join (n : ℕ) :
     Measurable (fun z : (∀ i : {i // i < n}, D i) × (∀ i : {i // n ≤ i}, D i) =>
       join n z.1 z.2) := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   by_cases h : i < n
   · simp only [join, dif_pos h]
     exact (measurable_pi_apply (⟨i,h⟩ : {i // i < n})).comp measurable_fst
@@ -39,10 +39,10 @@ theorem measurable_join (n : ℕ) :
     exact (measurable_pi_apply (⟨i,Nat.le_of_not_gt h⟩ : {i // n ≤ i})).comp measurable_snd
 
 theorem measurable_prefix (n : ℕ) : Measurable (takeHead (D := D) n) :=
-  measurable_pi_lambda _ fun i => measurable_pi_apply i.val
+  Measurable.of_eval fun i => measurable_pi_apply i.val
 
 theorem measurable_suffix (n : ℕ) : Measurable (suffix (D := D) n) :=
-  measurable_pi_lambda _ fun i => measurable_pi_apply i.val
+  Measurable.of_eval fun i => measurable_pi_apply i.val
 
 theorem comap_prefix (n : ℕ) :
     MeasurableSpace.comap (takeHead (D := D) n) inferInstance =

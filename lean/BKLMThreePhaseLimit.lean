@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMPairLimitExists
 
 @[expose] public section

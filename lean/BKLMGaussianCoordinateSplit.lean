@@ -14,7 +14,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 abbrev Rest (i : ι) := {j : ι // j ≠ i}
 abbrev Here (i : ι) := {j : ι // ¬ j ≠ i}
-private local instance instHere (i : ι) : Unique (Here i) where
+local instance instHere (i : ι) : Unique (Here i) where
   default := ⟨i, by simp⟩
   uniq j := Subtype.ext (by simpa [Here] using j.property)
 

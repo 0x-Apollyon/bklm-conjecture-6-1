@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Basic
 public import BKLMWickMonomial
 
 @[expose] public section
