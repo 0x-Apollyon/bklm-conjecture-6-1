@@ -38,7 +38,7 @@ theorem turnProbe_energy (x : I → ℝ) (r : Fin 3) :
   · linear_combination ((x (1,1))^2+(x (1,2))^2)/4 * sqrt_sq
   · rw [hdiag, hdiag']
     have hfin : (⟨2, by decide⟩ : Fin 3) = 2 := rfl
-    simp only [hfin]
+    try simp only [hfin]
     linear_combination ((x (2,1))^2+(x (2,2))^2)/4 * sqrt_sq
 
 theorem quad_sum (M : Matrix I I ℝ) (x : I → ℝ) :
