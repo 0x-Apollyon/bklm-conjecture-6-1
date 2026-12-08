@@ -74,7 +74,7 @@ The decisive steps, by module:
 
 ## Provenance, AI involvement and review
 
-The proof was produced mostly by AI models, with me (Aditya Manuja) choosing the problem, directing the
+The proof was produced mostly by AI models, with Aditya Manuja choosing the problem, directing the
 work and checking that it builds. The port to Lean's module system and this packaging were also
 done with AI assistance. No independent human review of the proof has been carried out. Novelty
 has not been established: a full literature search and contact with the source authors are
