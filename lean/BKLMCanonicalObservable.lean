@@ -38,7 +38,7 @@ theorem observable_recurrence (d : ℕ → ℕ) (g : ((n : ℕ) → D H n) → �
   have hf0 (z : (n : ℕ) → Z H n) : 0 ≤ f z :=
     Finset.prod_nonneg fun r _ => hlo _
   have hf1 (z : (n : ℕ) → Z H n) : f z ≤ 1 :=
-    Finset.prod_le_one (fun r _ => hlo _) (fun r _ => hhi _)
+    Finset.prod_le_one₀ (fun r _ => hlo _) (fun r _ => hhi _)
   have hfI : Integrable f ω := Integrable.of_bound hf.aestronglyMeasurable 1
     (ae_of_all _ fun z => by simpa only [Real.norm_of_nonneg (hf0 z)] using hf1 z)
   apply (integral_pos_iff_support_of_nonneg hf0 hfI).mpr

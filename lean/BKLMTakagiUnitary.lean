@@ -2,6 +2,27 @@ module
 
 public import BKLMTakagiIntertwining
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+-- Restores the visibility this file had before conversion to a module.
+public import Batteries.Classes.Cast
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Polynomial.Monomial
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Enum
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Topology.WithTopology
 
 @[expose] public section
 

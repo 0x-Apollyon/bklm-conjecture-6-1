@@ -4,6 +4,34 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Tactic
+-- Restores the visibility this file had before conversion to a module.
+public import Batteries.Classes.Cast
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.List.Count
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.Data.List.Enum
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.NumberTheory.MulChar.Lemmas
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Topology.Algebra.Module.UniformConvergence
+public import Mathlib.Topology.Algebra.SeparationQuotient.Section
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.WithTopology
 
 @[expose] public section
 

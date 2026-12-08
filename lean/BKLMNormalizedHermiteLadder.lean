@@ -2,6 +2,26 @@ module
 
 public import BKLMHermiteLadder
 public import Mathlib.Analysis.Complex.RealDeriv
+-- Restores the visibility this file had before conversion to a module.
+public import Batteries.Classes.Cast
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Analysis.Asymptotics.Theta
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Topology.WithTopology
 
 @[expose] public section
 

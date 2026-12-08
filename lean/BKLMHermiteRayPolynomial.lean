@@ -4,6 +4,26 @@ public import BKLMHermiteOrthogonal
 public import BKLMHermiteTensor
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.Roots
+-- Restores the visibility this file had before conversion to a module.
+public import Batteries.Classes.Cast
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Data.Finsupp.Antidiagonal
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Topology.WithTopology
 
 @[expose] public section
 

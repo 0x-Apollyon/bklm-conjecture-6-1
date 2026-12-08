@@ -2,6 +2,32 @@ module
 
 public import BKLMHermiteTensor
 public import Mathlib.MeasureTheory.Constructions.Pi
+-- Restores the visibility this file had before conversion to a module.
+public import Batteries.Classes.Cast
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Monoid.Canonical.Basic
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.SetTheory.Cardinal.ENNReal
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.WithTopology
 
 @[expose] public section
 

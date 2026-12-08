@@ -1,11 +1,6 @@
 name = "bklm_conjecture_6_1"
 defaultTargets = ["Challenge", "Solution"]
 
-[leanOptions]
-pp.unicode.fun = true
-autoImplicit = false
-relaxedAutoImplicit = false
-
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
