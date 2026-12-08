@@ -33,7 +33,7 @@ theorem tripleMoment_matches (i j k : ℕ) (u v w : E) :
   nth_rw 1 [hs] at hm
   rw [momentPoly_even, coeff_C_mul] at hm
   change (((2*n).factorial : ℝ) / (n.factorial : ℝ)) *
-    coeff (exponents (i+j) (i+k) (j+k)) (pair ⟪u,v⟫ ⟪u,w⟫ ⟪v,w⟫ ^ (i+j+k)) = _ at hm
+    (pair ⟪u,v⟫ ⟪u,w⟫ ⟪v,w⟫ ^ (i+j+k)).coeff (exponents (i+j) (i+k) (j+k)) = _ at hm
   rw [coeff_pair_pow_of_matches] at hm
   have hp : (p.factorial : ℝ) ≠ 0 := by positivity
   have hq : (q.factorial : ℝ) ≠ 0 := by positivity
@@ -67,7 +67,7 @@ theorem tripleMoment_of_none (p q r : ℕ) (u v w : E)
     have hm := coeff_momentPoly p q r u v w
     nth_rw 1 [hn] at hm
     rw [momentPoly_even, coeff_C_mul] at hm
-    change _ * coeff (exponents p q r) (pair ⟪u,v⟫ ⟪u,w⟫ ⟪v,w⟫ ^ n) = _ at hm
+    change _ * (pair ⟪u,v⟫ ⟪u,w⟫ ⟪v,w⟫ ^ n).coeff (exponents p q r) = _ at hm
     rw [coeff_pair_pow_of_none _ _ _ _ _ _ _ h, mul_zero] at hm
     have h₁ : ((p+q+r).choose (p+q) : ℝ) ≠ 0 := by exact_mod_cast (Nat.choose_pos (by omega)).ne'
     have h₂ : ((p+q).choose p : ℝ) ≠ 0 := by exact_mod_cast (Nat.choose_pos (by omega)).ne'

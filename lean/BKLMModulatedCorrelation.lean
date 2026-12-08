@@ -40,8 +40,8 @@ theorem modulation_norm (ξ : ι → ℝ) {f : X → ℂ} (hf : Measurable f) (h
     ‖(memLp_modulation ξ hf hLp).toLp (modulation ξ f)‖ = ‖hLp.toLp f‖ := by
   rw [Lp.norm_toLp, Lp.norm_toLp]
   congr 1
-  apply eLpNorm_congr_norm_ae
-  exact Filter.Eventually.of_forall fun x => by simp [modulation, phase_norm]
+  exact eLpNorm_congr_norm_ae (measurable_modulation ξ hf).aestronglyMeasurable
+    hf.aestronglyMeasurable (Filter.Eventually.of_forall fun x => by simp [modulation, phase_norm])
 
 theorem norm_sq_toLp {f : X → ℂ} (h : MemLp f 2 (law ι)) :
     ‖h.toLp f‖^2 = ∫ x, ‖f x‖^2 ∂law ι := by

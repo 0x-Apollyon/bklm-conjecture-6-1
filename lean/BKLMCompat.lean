@@ -1,8 +1,9 @@
 module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
-/-! Compatibility lemma for a Mathlib lemma removed between v4.33.1 and v4.35.0. -/
+/-! Compatibility helpers for Mathlib API changes between v4.33.1 and v4.35.0. -/
 
 @[expose] public section
 
@@ -15,3 +16,10 @@ theorem isProbabilityMeasure_map {α β : Type*} [MeasurableSpace α] [Measurabl
   inferInstance
 
 end MeasureTheory.Measure
+
+/-- The function of a measurability proof. `ProbabilityMeasure.map` used to take
+`hf.aemeasurable : AEMeasurable f ν` and now takes `f` itself; `ν.map hf.fn` is `ν.map f`
+by definition. -/
+abbrev Measurable.fn {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
+    {f : α → β} (_hf : Measurable f) : α → β :=
+  f

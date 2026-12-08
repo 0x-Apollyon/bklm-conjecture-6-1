@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import Mathlib.MeasureTheory.Measure.Prokhorov
 
 @[expose] public section
@@ -27,7 +28,7 @@ theorem exists_law (U : Ultrafilter I) [CompactSpace (ProbabilityMeasure A)]
 theorem law_readout {L : Filter I} {laws : I → ProbabilityMeasure A}
     {p : ProbabilityMeasure A} (h : Tendsto laws L (𝓝 p))
     {f : A → B} (hf : Continuous f) :
-    Tendsto (fun i => (laws i).map hf.measurable.aemeasurable)
+    Tendsto (fun i => (laws i).map hf.measurable.fn)
       L (𝓝 (p.map hf.measurable.aemeasurable)) :=
   ((ProbabilityMeasure.continuous_map hf).tendsto p).comp h
 

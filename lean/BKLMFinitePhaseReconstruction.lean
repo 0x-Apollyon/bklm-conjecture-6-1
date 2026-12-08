@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMPhaseReconstruction
 
 @[expose] public section
@@ -66,7 +67,7 @@ theorem original_cylinder_limit (s : Finset (Fin 3 × C)) (L : Filter I)
     Tendsto (fun i => ProbabilityMeasure.map
       (⟨stdGaussian (Seeds (Euc (ι i))), inferInstance⟩ : ProbabilityMeasure (Seeds (Euc (ι i))))
       (continuous_originalRead s (J i) (v i) (Q i) (P i)).measurable.aemeasurable) L
-      (𝓝 (ProbabilityMeasure.map ζ (continuous_finiteRead s hi).measurable.aemeasurable)) := by
+      (𝓝 (ProbabilityMeasure.map ζ (continuous_finiteRead s hi).measurable.fn)) := by
   have h := ((ProbabilityMeasure.continuous_map (continuous_finiteRead (A := A) s hi)).continuousAt.tendsto).comp hζ
   refine h.congr' ?_
   have hs := eventually_all.2 (fun k : s => he k.val.2)

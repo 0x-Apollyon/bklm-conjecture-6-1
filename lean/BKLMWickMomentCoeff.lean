@@ -58,7 +58,7 @@ theorem momentPoly_even (n : ℕ) (u v w : E) :
 
 omit [BorelSpace E] in
 theorem coeff_momentPoly (p q r : ℕ) (u v w : E) :
-    coeff (exponents p q r) (momentPoly (p+q+r) u v w) =
+    (momentPoly (p+q+r) u v w).coeff (exponents p q r) =
       ((p+q+r).choose (p+q) : ℝ) * ((p+q).choose p : ℝ) * tripleMoment p q r u v w := by
   simp only [momentPoly, coeff_sum, coeff_monomial, exponents_eq_iff]
   rw [Finset.sum_eq_single_of_mem (p+q) (by simp)]
@@ -80,7 +80,7 @@ theorem tripleMoment_odd (p q r : ℕ) (u v w : E)
   obtain ⟨n, hn⟩ := h
   have hh := momentPoly_odd n u v w
   rw [← hn] at hh
-  rw [hh, coeff_zero] at hm
+  rw [hh, MvPolynomial.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hm
   have h₁ : ((p+q+r).choose (p+q) : ℝ) ≠ 0 := by exact_mod_cast (Nat.choose_pos (by omega)).ne'
   have h₂ : ((p+q).choose p : ℝ) ≠ 0 := by exact_mod_cast (Nat.choose_pos (by omega)).ne'
   exact (mul_eq_zero.mp hm.symm).resolve_left (mul_ne_zero h₁ h₂)

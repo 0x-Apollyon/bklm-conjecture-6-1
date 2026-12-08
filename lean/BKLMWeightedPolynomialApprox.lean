@@ -55,7 +55,7 @@ theorem plain_sq_error_approx (f : (ι → ℝ) → ℂ) (hf : MemLp f 2 (law ι
   refine ⟨t,a,?_⟩
   have hs : Continuous (series t a) := by
     unfold series
-    exact continuous_finset_sum _ fun i _ =>
+    exact continuous_finsetSum _ fun i _ =>
       continuous_const.mul (Complex.continuous_ofReal.comp (continuous_mode i))
   have he := eLpNorm_nnreal_pow_eq_lintegral (μ := law ι) (f := f - series t a)
     (p := 2) (by norm_num) (hf.aestronglyMeasurable.sub hs.aestronglyMeasurable)

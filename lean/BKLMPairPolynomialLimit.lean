@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMPhaseWeakLimit
 public import BKLMRolePolynomialPhase
 public import Mathlib.Topology.Algebra.MvPolynomial
@@ -101,7 +102,7 @@ theorem continuous_observe (Q : A → Euc ι ≃ₗᵢ[ℝ] Euc ι) (P : A → M
 def observationLaw (J : Euc ι ≃ₗᵢ[ℝ] Euc ι) (r : B →+ Euc ι)
     (Q : A → Euc ι ≃ₗᵢ[ℝ] Euc ι) (P : A → MvPolynomial ι ℂ) : ProbabilityMeasure Z :=
   ProbabilityMeasure.map (⟨stdGaussian (Seeds (Euc ι)), inferInstance⟩ : ProbabilityMeasure (Seeds (Euc ι)))
-    ((continuous_twoPhaseAt J r).prodMk (continuous_observe Q P)).measurable.aemeasurable
+    ((continuous_twoPhaseAt J r).prodMk (continuous_observe Q P)).measurable.fn
 
 theorem observationLaw_map (J : Euc ι ≃ₗᵢ[ℝ] Euc ι) (r : B →+ Euc ι)
     (Q : A → Euc ι ≃ₗᵢ[ℝ] Euc ι) (P : A → MvPolynomial ι ℂ) :

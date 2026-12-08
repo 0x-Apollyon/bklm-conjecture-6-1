@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMWickProperCLT
 public import BKLMPrimitiveWeakIdentification
 
@@ -39,7 +40,7 @@ theorem observe_measurable (p : K → ℕ) (c : ∀ i j, A i j → ℝ) (u : ∀
 
 def jointLaw (p : K → ℕ) (c : ∀ i j, A i j → ℝ) (u : ∀ i j, A i j → V i) (i : L) :
     ProbabilityMeasure E :=
-  ProbabilityMeasure.map ⟨γ i, inferInstance⟩ (observe_measurable δ A p c u i).aemeasurable
+  ProbabilityMeasure.map ⟨γ i, inferInstance⟩ (observe_measurable δ A p c u i).fn
 
 def weights (q : StrongDual ℝ E) : K → ℝ :=
   ((InnerProductSpace.toDual ℝ E).symm q).ofLp

@@ -15,10 +15,10 @@ variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
   {μ : Measure X} {ν : Measure Ω} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
 theorem integral_norm_le_L2 (u : Lp ℝ 2 μ) : (∫ x, ‖u x‖ ∂μ) ≤ ‖u‖ := by
-  rw [← lpNorm_one_eq_integral_norm (Lp.aestronglyMeasurable u), ← toReal_eLpNorm (Lp.aestronglyMeasurable u),
+  rw [← lpNorm_one_eq_integral_norm (Lp.aestronglyMeasurable u), ← toReal_eLpNorm,
     Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top u)
-    (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num : (1 : ℝ≥0∞) ≤ 2) (Lp.aestronglyMeasurable u))
+    (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num : (1 : ℝ≥0∞) ≤ 2))
 
 def read (π : Fin 3 → Ω → X) (u : X → ℝ) (p : Ω) : ℝ :=
   u (π 0 p) * u (π 1 p) * u (π 2 p)

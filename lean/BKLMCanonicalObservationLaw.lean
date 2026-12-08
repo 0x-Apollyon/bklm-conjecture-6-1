@@ -58,7 +58,7 @@ theorem continuous_actual (i : ℕ) : Continuous (actual U T a i) := by
 
 def actualLaw (i : ℕ) : ProbabilityMeasure (Index → ℂ) :=
   ProbabilityMeasure.map (⟨stdGaussian (Seeds (Euc (ω i))), inferInstance⟩ :
-    ProbabilityMeasure (Seeds (Euc (ω i)))) (continuous_actual U T a i).measurable.aemeasurable
+    ProbabilityMeasure (Seeds (Euc (ω i)))) (continuous_actual U T a i).measurable.fn
 
 include h3 hS in
 /-- The polynomial observation marginal in the abstract phase-limit theorem
@@ -73,7 +73,7 @@ theorem identify (hU : (U : Filter ℕ) ≤ atTop)
   let P : ∀ s : Finset Index, Measure (s → ℂ) := fun s => μ.map s.restrict
   have hμ : IsProjectiveLimit μ P := fun _ => rfl
   have : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map
-    (continuous_latent U T a).measurable.aemeasurable
+    (continuous_latent U T a).measurable.fn
   have hP (s : Finset Index) : IsFiniteMeasure (P s) := by
     dsimp [P]
     infer_instance

@@ -33,7 +33,7 @@ theorem pair_pow (A B C : ℝ) (n : ℕ) :
   ring
 
 theorem coeff_pair_pow_of_matches (A B C : ℝ) (i j k : ℕ) :
-    coeff (exponents (i+j) (i+k) (j+k)) (pair A B C ^ (i+j+k)) =
+    (pair A B C ^ (i+j+k)).coeff (exponents (i+j) (i+k) (j+k)) =
       ((i+j+k).choose (i+j) : ℝ) * ((i+j).choose i : ℝ) * A^i * B^j * C^k := by
   rw [pair_pow]
   simp only [coeff_sum, term]
@@ -55,7 +55,7 @@ theorem coeff_pair_pow_of_matches (A B C : ℝ) (i j k : ℕ) :
 
 theorem coeff_pair_pow_of_none (A B C : ℝ) (n p q r : ℕ)
     (h : ¬ ∃ i j k : ℕ, p=i+j ∧ q=i+k ∧ r=j+k) :
-    coeff (exponents p q r) (pair A B C ^ n) = 0 := by
+    (pair A B C ^ n).coeff (exponents p q r) = 0 := by
   rw [pair_pow]
   simp only [coeff_sum, term]
   apply Finset.sum_eq_zero

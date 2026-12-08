@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMCompactFactorLaw
 
 @[expose] public section
@@ -42,7 +43,7 @@ theorem decoded_eq (hp : Continuous project) (he : Continuous encode)
 
 theorem readout_ae (hp : Continuous project) (he : Continuous encode)
     (hd : Measurable decode) (hi : Function.LeftInverse decode encode)
-    (hm : ξ.map hp.measurable.aemeasurable = ν.map he.measurable.aemeasurable)
+    (hm : ξ.map hp.measurable.fn = ν.map he.measurable.fn)
     {S : Set Y} (hS : MeasurableSet S) (h : ∀ᵐ y ∂ν.toMeasure, y ∈ S) :
     ∀ᵐ x ∂ξ.toMeasure, decode (project x) ∈ S := by
   have hmap := decoded_eq hp he hd hi hm
@@ -98,8 +99,8 @@ theorem real_rows_law {ξs : I → ProbabilityMeasure (BKLMCompactFactorLaw.Join
     {νs : I → ProbabilityMeasure RealRows}
     {ξ : ProbabilityMeasure (BKLMCompactFactorLaw.Joint ℕ ℕ)} {ν : ProbabilityMeasure RealRows}
     (hξ : Tendsto ξs U (𝓝 ξ)) (hν : Tendsto νs U (𝓝 ν))
-    (hs : ∀ i, (ξs i).map continuous_dropDensity.measurable.aemeasurable =
-      (νs i).map continuous_compactify.measurable.aemeasurable) :
+    (hs : ∀ i, (ξs i).map continuous_dropDensity.measurable.fn =
+      (νs i).map continuous_compactify.measurable.fn) :
     Measure.map (uncompactify ∘ dropDensity) ξ.toMeasure = ν.toMeasure := by
   exact decoded_eq continuous_dropDensity continuous_compactify measurable_uncompactify
     inverse_compactify (marginal_eq continuous_dropDensity continuous_compactify hξ hν hs)

@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMFinitePhaseReconstruction
 
 @[expose] public section
@@ -46,7 +47,7 @@ theorem exists_original_cylinder_model (U : Ultrafilter I)
         Tendsto (fun i => ProbabilityMeasure.map
           (⟨stdGaussian (Seeds (Euc (ι i))), inferInstance⟩ : ProbabilityMeasure (Seeds (Euc (ι i))))
           (continuous_originalRead s (J i) (fun c => v c i) (Q i) (P i)).measurable.aemeasurable) (U : Filter I)
-          (𝓝 (ProbabilityMeasure.map ζ (continuous_finiteRead s hi).measurable.aemeasurable))) := by
+          (𝓝 (ProbabilityMeasure.map ζ (continuous_finiteRead s hi).measurable.fn))) := by
   obtain ⟨H,T,hi,lo,hCnt,hlo,hEq,hLim⟩ := exists_selected_phase_limit (A := F) U J hJ hS v
   choose R hR hBound using hlo
   let P' (i : I) := extraPoly (P i) (fun c => lo c i)

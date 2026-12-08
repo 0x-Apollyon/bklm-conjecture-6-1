@@ -74,8 +74,9 @@ theorem grade_zero_of_ray_top_zero (n : ℕ) (f : (ι → ℝ) → ℝ)
     intro x
     simpa only [map_sum, eval_monomial_full, map_zero] using hz x
   have hcoef (a : G) (ha : a ∈ c.support) : c a = 0 := by
-    have hh := congrArg (MvPolynomial.coeff (exponent a.val)) hpoly
-    simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at hh
+    have hh := congrArg (fun p : MvPolynomial ι ℝ => p.coeff (exponent a.val)) hpoly
+    simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero,
+      Finsupp.coe_zero, Pi.zero_apply] at hh
     rw [Finset.sum_eq_single_of_mem a ha] at hh
     · simpa only [if_true] using hh
     · intro b _ hb

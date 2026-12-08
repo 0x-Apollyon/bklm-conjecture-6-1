@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMPlaneWaveStein
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
@@ -40,7 +41,7 @@ theorem identify [SecondCountableTopology E] [CompleteSpace E] {I : Type*} {L : 
     (μ : ∀ i, Measure (Ω i)) [∀ i, IsProbabilityMeasure (μ i)]
     (X : ∀ i, Ω i → E) (hX : ∀ i, Measurable (X i))
     (ν G : ProbabilityMeasure E)
-    (hlim : Tendsto (fun i => ProbabilityMeasure.map ⟨μ i, inferInstance⟩ (hX i).aemeasurable)
+    (hlim : Tendsto (fun i => ProbabilityMeasure.map ⟨μ i, inferInstance⟩ (hX i).fn)
       L (𝓝 ν))
     (v : StrongDual ℝ E → ℝ)
     (hG : ∀ q, charFunDual G.toMeasure q = (Real.exp (-(v q / 2)) : ℂ))
@@ -61,7 +62,7 @@ theorem identify [SecondCountableTopology E] [CompleteSpace E] {I : Type*} {L : 
   apply Measure.ext_of_charFunDual
   funext q
   have h1 (i : I) : charFunDual
-      (ProbabilityMeasure.map ⟨μ i, inferInstance⟩ (hX i).aemeasurable).toMeasure q =
+      (ProbabilityMeasure.map ⟨μ i, inferInstance⟩ (hX i).fn).toMeasure q =
       characteristic (μ i) (fun x => q (X i x)) 1 := by
     change charFunDual ((μ i).map (X i)) q = _
     rw [charFunDual_apply, integral_map (hX i).aemeasurable]
