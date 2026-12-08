@@ -50,10 +50,18 @@ The decisive steps, by module:
 
 1. **Generalisation.** `BKLMUniformHilbert.uniform_hilbert` proves the bound for every
    finite-dimensional real inner product space `E` and every linear isometry `J` with
-   `x + Jx + J⁻¹x = 0`, for measurable `f : E → [0,1]` of Gaussian mean `≥ α`. The roles are
-   `u + v`, `u + Jv`, `u + J⁻¹v` for independent standard Gaussians `u, v`. The Eq. (18) law is the
-   case where `J` multiplies the two sectors by `ζ̄` and `ζ`. It reduces to Euclidean spaces
+   `x + Jx + J⁻¹x = 0`, for measurable `f : E → [0,1]` whose mean under the standard Gaussian on
+   `E` (covariance `I`) is at least `α`. For independent standard Gaussians `u, v` on `E`, the
+   three roles are the normalised sums `(u + v)/√2`, `(u + Jv)/√2` and `(u + J⁻¹v)/√2`
+   (`BKLMRolePolynomialPhase.roleMap`). Each role is again a standard Gaussian with covariance
+   `I`, the law under which the mean of `f` is measured. The theorem reduces to Euclidean spaces
    (`BKLMUniformEuclidean.uniform_recurrence`).
+
+   The Eq. (18) law is the complex specialisation: `E = Output n` and `J` multiplies the two
+   sectors by `ζ̄` and `ζ`. Each normalised role is scaled by a further factor `1/√2`, so every
+   real coordinate has variance `1/2` (`E|z|² = 1` per complex coordinate). This is the variance
+   used in the Challenge, where `seedLaw` gives seeds `z, w` of real-coordinate variance `1/4` and
+   the roles are `z + w`, `z + rotation w` and `z + rotation⁻¹ w`.
 2. **Contradiction via a limit model.** If no uniform `β` exists, there is a sequence of
    dimensions and functions with mass `≥ α` whose triple counts tend to `0`.
    `BKLMSameSetScalarAssembly.clips_toLatent` transfers the counts along an ultrafilter into a
@@ -68,9 +76,15 @@ The decisive steps, by module:
    common Wick/phase model, and passed to the limit through one `L²`-Cauchy sequence on the shared
    marginal (`BKLMScalarTransfer`, `BKLMScalarCylinderReadout`, `BKLMCanonicalScalarTests`). The
    mean and the same-set triple count pass to the same canonical observable.
-6. **Positivity in the limit.** Recurrence for the countable Gaussian–Haar model
-   (`BKLMCanonicalCountableRecurrence`) makes that observable strictly positive, contradicting
-   step 2.
+6. **Positivity in the limit.** The canonical observable `g` takes values in `[0,1]` and can
+   vanish outside its support. Its marginal mean is the limit of the original means, so it is at
+   least `α > 0`, and therefore the support of `g` has positive measure
+   (`integral_pos_iff_support_of_nonneg`). Recurrence for the countable Gaussian–Haar model
+   (`BKLMCanonicalCountableRecurrence.countable_head_recurrence`) shows that all three roles land
+   in that support simultaneously with positive probability. The product of the three evaluations
+   of `g` is therefore positive on a set of positive measure, so its expectation is strictly
+   positive (`BKLMCanonicalObservable.observable_recurrence`). By step 5 that expectation is the
+   limit of the original triple counts, which tend to `0` by step 2: a contradiction.
 
 ## Provenance, AI involvement and review
 

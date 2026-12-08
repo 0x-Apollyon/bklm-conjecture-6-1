@@ -25,18 +25,22 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Proof of BKLM Conjecture 6.1 (dimension-uniform Gaussian same-set counting)"
-    authors: ["Aditya Manuja"]
-    type: "original-proof"
-    relationship: "other"
-    note: "Original proof, first presented in this formalization. Novelty unknown; see project description."
   - title: "A Counting Lemma for Somewhat Restricted 3-APs"
     authors: ["Amey Bhangale", "Subhash Khot", "Yang P. Liu", "Dor Minzer"]
     id: "arXiv:2608.17365v1"
     type: "preprint"
-    relationship: "background"
+    relationship: "formalizes"
     author_endorsement: "not-contacted"
-    note: "Poses Conjecture 6.1 and defines the covariance matrix M in Eq. (18). The Challenge formalizes that conjecture under the interpretation choices listed in fidelity."
+    note: >-
+      Poses Conjecture 6.1 and defines the covariance matrix M in Eq. (18). The
+      Challenge formalizes that conjecture under the interpretation choices listed
+      in fidelity. The source contains no proof of the conjecture; it reports
+      dimension-dependent bounds only. The Lean proof was developed directly in
+      Lean, mostly by AI models directed by Aditya Manuja, with no prior informal
+      write-up: it proves a more general Hilbert-space statement
+      (BKLMUniformHilbert.uniform_hilbert) by contradiction through a limit model,
+      as outlined in README.md. Novelty has not been established: a full literature
+      search and contact with the source authors are pending.
 
 classification:
   arxiv: ["math.CO", "math.PR"]
