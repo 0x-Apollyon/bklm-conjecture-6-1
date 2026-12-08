@@ -53,7 +53,7 @@ theorem map_obs_eq_raw (T : B →+ B) (h3 : ∀ a, T (T (T a)) = a)
     (r : B →+ Euc ι) (hr : ∀ a, r (T a) = J.symm (r a))
     (Q : A → Euc ι ≃ₗᵢ[ℝ] Euc ι) (P : A → MvPolynomial ι ℂ) :
     ProbabilityMeasure.map (observationLaw J r Q P)
-      (continuous_readTriple T).measurable.aemeasurable = rawThreeLaw J r Q P := by
+      (continuous_readTriple T).measurable.fn = rawThreeLaw J r Q P := by
   apply Subtype.ext
   change ((observationLaw J r Q P).toMeasure.map (readTriple T)) =
     (stdGaussian _).map (rawThree J r Q P)
@@ -85,7 +85,7 @@ theorem exact_three_of_factored {I : Type*} {κ : I → Type*} [∀ i, Fintype (
   refine ⟨ζ,?_,?_⟩
   · have h := ((ProbabilityMeasure.continuous_map (continuous_readTriple (A := A) T)).continuousAt.tendsto).comp hξ
     change Tendsto (fun i => ProbabilityMeasure.map (observationLaw (J i) (r i) (Q i) (P i))
-      (continuous_readTriple (A := A) T).measurable.aemeasurable) L (𝓝 ζ) at h
+      (continuous_readTriple (A := A) T).measurable.fn) L (𝓝 ζ) at h
     simp_rw [map_obs_eq_raw T h3 hTs _ (hJ _) (hS _) _ (hr _)] at h
     exact h
   · change ξ.toMeasure.map (readTriple T) = _

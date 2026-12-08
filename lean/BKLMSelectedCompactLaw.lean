@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMActualOptimizer
 public import BKLMWickRoleSecondMoment
 
@@ -86,7 +87,7 @@ def law (F : Feature ι) (f : Samples ι) (hf : ∀ i, Measurable (f i))
     (hf' : ∀ i x, f i x ∈ Set.Icc 0 1) (J : Rotation ι) (i : I) :
     ProbabilityMeasure FullJoint :=
   ProbabilityMeasure.map (gaussianSeed (ι := ι) i)
-    (measurable_joint F f hf hf' J i).aemeasurable
+    (measurable_joint F f hf hf' J i).fn
 
 theorem law_marginal (F : Feature ι) (f : Samples ι) (hf : ∀ i, Measurable (f i))
     (hf' : ∀ i x, f i x ∈ Set.Icc 0 1) (J : Rotation ι) (i : I) (j : Fin 3) :

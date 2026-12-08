@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMCanonicalObservationLaw
 public import BKLMThreePhaseLimit
 
@@ -60,7 +61,7 @@ theorem countable_joint_phase (hU : (U : Filter ℕ) ≤ atTop)
     (fun i j => rotation (T i) j.role) (obsPolynomial U T a) (fun j => j.grade+1)
     (fun i j => degree_le (sequence U T a j i)) M hM (fun i j => hBound j i)
   let p : ProbabilityMeasure (Index → ℂ) := ProbabilityMeasure.map ζ
-    measurable_snd.aemeasurable
+    measurable_snd.fn
   have hp : Tendsto (actualLaw U T a) (U : Filter ℕ) (𝓝 p) := by
     have h := (ProbabilityMeasure.continuous_map continuous_snd).continuousAt.tendsto.comp hζ
     refine h.congr ?_

@@ -66,7 +66,7 @@ theorem original_cylinder_limit (s : Finset (Fin 3 × C)) (L : Filter I)
       (extraPoly (P i) (lo i))) L (𝓝 ζ)) :
     Tendsto (fun i => ProbabilityMeasure.map
       (⟨stdGaussian (Seeds (Euc (ι i))), inferInstance⟩ : ProbabilityMeasure (Seeds (Euc (ι i))))
-      (continuous_originalRead s (J i) (v i) (Q i) (P i)).measurable.aemeasurable) L
+      (continuous_originalRead s (J i) (v i) (Q i) (P i)).measurable.fn) L
       (𝓝 (ProbabilityMeasure.map ζ (continuous_finiteRead s hi).measurable.fn)) := by
   have h := ((ProbabilityMeasure.continuous_map (continuous_finiteRead (A := A) s hi)).continuousAt.tendsto).comp hζ
   refine h.congr' ?_

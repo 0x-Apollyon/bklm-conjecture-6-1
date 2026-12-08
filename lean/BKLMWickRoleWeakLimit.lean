@@ -1,5 +1,6 @@
 module
 
+public import BKLMCompat
 public import BKLMWickRoleCLT
 public import BKLMWickWeakLimit
 
@@ -45,7 +46,7 @@ theorem observe_measurable (p : K → ℕ) (c : ∀ i j, A i j → ℝ) (u : ∀
 def jointLaw (p : K → ℕ) (c : ∀ i j, A i j → ℝ) (u : ∀ i j, A i j → V i)
     (Q : ∀ i, K → V i ≃ₗᵢ[ℝ] V i) (i : I) : ProbabilityMeasure E :=
   ProbabilityMeasure.map (⟨stdGaussian (W i), inferInstance⟩ : ProbabilityMeasure (W i))
-    (observe_measurable ι A p c u Q i).aemeasurable
+    (observe_measurable ι A p c u Q i).fn
 
 omit [∀ i, DecidableEq (ι i)] in
 theorem jointLaw_merge (p : K → ℕ) (c : ∀ i j, A i j → ℝ) (u : ∀ i j, A i j → V i)

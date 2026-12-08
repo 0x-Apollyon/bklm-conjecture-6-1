@@ -40,8 +40,8 @@ theorem triple_integrable (u v w : E) (p q r : ℕ) (a b c : ℝ) :
     have he' : (2:ℝ≥0∞)⁻¹ = ENNReal.ofReal ((2:ℝ)⁻¹) := by rw [ENNReal.ofReal_inv_of_pos (by norm_num)]; norm_num
     rw [he, he', ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
     norm_num⟩
-  have h := (directional_memLp_four v q b).mul
-    (directional_memLp_four u p a) (r := 2)
+  have h := (directional_memLp_four u p a).mul
+    (directional_memLp_four v q b) (r := 2)
   have h₂ : MemLp (fun x : E => jet r ⟪w,x⟫ c) 2 (stdGaussian E) :=
     (directional_memLp_four w r c).mono_exponent (by norm_num)
   exact h.integrable_mul h₂
