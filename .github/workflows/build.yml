@@ -1,0 +1,18 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Check axioms of the final theorem
+        run: |
+          printf 'import Solution\n#print axioms BKLM61.conjecture61\n' > AxiomCheck.lean
+          lake env lean AxiomCheck.lean | tee axioms.txt
+          grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt
