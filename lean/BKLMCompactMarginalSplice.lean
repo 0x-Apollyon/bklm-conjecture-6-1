@@ -24,9 +24,9 @@ variable {I X Y K : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Topologica
 ambient compact joint law untouched. Both limits use the same filter. -/
 theorem marginal_eq [T2Space (ProbabilityMeasure K)] (hp : Continuous project) (he : Continuous encode)
     (hξ : Tendsto ξs U (𝓝 ξ)) (hν : Tendsto νs U (𝓝 ν))
-    (hs : ∀ i, (ξs i).map hp.measurable.aemeasurable =
-      (νs i).map he.measurable.aemeasurable) :
-    ξ.map hp.measurable.aemeasurable = ν.map he.measurable.aemeasurable := by
+    (hs : ∀ i, (ξs i).map hp.measurable.fn =
+      (νs i).map he.measurable.fn) :
+    ξ.map hp.measurable.fn = ν.map he.measurable.fn := by
   have h₁ := ((ProbabilityMeasure.continuous_map hp).tendsto ξ).comp hξ
   have h₂ := ((ProbabilityMeasure.continuous_map he).tendsto ν).comp hν
   exact tendsto_nhds_unique (h₁.congr hs) h₂
@@ -34,7 +34,7 @@ theorem marginal_eq [T2Space (ProbabilityMeasure K)] (hp : Continuous project) (
 /-- Decode measurably only after identification; continuity of the decoder is not required. -/
 theorem decoded_eq (hp : Continuous project) (he : Continuous encode)
     (hd : Measurable decode) (hi : Function.LeftInverse decode encode)
-    (hm : ξ.map hp.measurable.aemeasurable = ν.map he.measurable.aemeasurable) :
+    (hm : ξ.map hp.measurable.fn = ν.map he.measurable.fn) :
     Measure.map (decode ∘ project) ξ.toMeasure = ν.toMeasure := by
   have hm' := congrArg ProbabilityMeasure.toMeasure hm
   change Measure.map project ξ.toMeasure = Measure.map encode ν.toMeasure at hm'

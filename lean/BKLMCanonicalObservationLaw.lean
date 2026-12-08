@@ -73,7 +73,7 @@ theorem identify (hU : (U : Filter ℕ) ≤ atTop)
   let P : ∀ s : Finset Index, Measure (s → ℂ) := fun s => μ.map s.restrict
   have hμ : IsProjectiveLimit μ P := fun _ => rfl
   have : IsProbabilityMeasure μ := Measure.isProbabilityMeasure_map
-    (continuous_latent U T a).measurable.fn
+    (continuous_latent U T a).measurable.aemeasurable
   have hP (s : Finset Index) : IsFiniteMeasure (P s) := by
     dsimp [P]
     infer_instance
@@ -88,10 +88,10 @@ theorem identify (hU : (U : Filter ℕ) ≤ atTop)
   have h₂ := (ProbabilityMeasure.continuous_map hg).continuousAt.tendsto.comp
     (actual_countable_joint_marginals U T h3 hS a q hU ha)
   have he (i : ℕ) :
-      (actualLaw U T a i).map hs.measurable.aemeasurable =
+      (actualLaw U T a i).map hs.measurable.fn =
       (BKLMActualFiniteRoleLaw.law (fun j => (q j).grade)
         (fun j => sequence U T a (q j)) (fun m j => rotation (T m) (q j).role) i).map
-          hg.measurable.aemeasurable := by
+          hg.measurable.fn := by
     apply ProbabilityMeasure.toMeasure_injective
     change ((stdGaussian (Seeds (Euc (ω i)))).map (actual U T a i)).map s.restrict =
       ((stdGaussian (Seeds (Euc (ω i)))).map _).map g

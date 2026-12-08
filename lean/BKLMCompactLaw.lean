@@ -68,7 +68,7 @@ theorem law_readout {L : Filter I} {laws : I → ProbabilityMeasure A}
     {p : ProbabilityMeasure A} (h : Tendsto laws L (𝓝 p))
     {f : A → B} (hf : Continuous f) :
     Tendsto (fun i => (laws i).map hf.measurable.fn)
-      L (𝓝 (p.map hf.measurable.aemeasurable)) :=
+      L (𝓝 (p.map hf.measurable.fn)) :=
   ((ProbabilityMeasure.continuous_map hf).tendsto p).comp h
 
 #print axioms exists_law
